@@ -1,0 +1,322 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Enums
+enum Role {
+  EMPLOYEE
+  MANAGER
+  ADMIN
+  OWNER
+}
+
+enum EntityStatus {
+  ACTIVE
+  PAUSED
+  NON_ACTIVE
+}
+
+enum PromptStatus {
+  ACTIVE
+  PAUSED
+  NON_ACTIVE
+}
+
+enum InviteStatus {
+  PENDING
+  CANCELED
+  ACCEPTED
+  EXPIRED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum EmailFrequency {
+  DAILY
+  WEEKLY
+  BI_WEEKLY
+  MONTHLY
+  EVERY_2_MONTHS
+  EVERY_3_MONTHS
+}
+
+enum CompanySize {
+  STARTUP
+  SMALL
+  MEDIUM
+  LARGE
+  ENTERPRISE
+}
+
+// Main Models
+model Company {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  name         String
+  sector       String       // Industry field from frontend
+  description  String?      @db.Text
+  website      String?
+  companySize  CompanySize  @default(SMALL)
+  status       EntityStatus @default(ACTIVE)
+  onboardedAt  DateTime     @default(now()) // For admin dashboard
+  
+  // Relations
+  projects     Project[]
+  users        User[]       @relation("CompanyUsers")
+  streams      Stream[]
+  invites      Invite[]
+  salesPerson  SalesPerson?
+  prompts      Prompt[]
+  
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([status])
+  @@index([slug])
+}
+
+model SalesPerson {
+  id          String  @id @default(cuid())
+  firstName   String
+  lastName    String
+  email       String
+  phoneNumber String?
+  companyId   String  @unique
+  company     Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([companyId])
+}
+
+model User {
+  id                String         @id @default(cuid())
+  // NextAuth-required fields
+  name              String?
+  email             String         @unique
+  emailVerified     DateTime?
+  image             String?
+  
+  // Profile fields
+  firstName         String?
+  lastName          String?
+  jobTitle          String?
+  department        String?
+  phoneNumber       String?
+  
+  // System fields
+  role              Role           @default(EMPLOYEE)
+  status            EntityStatus   @default(ACTIVE)
+  companyId         String
+  
+  // Relations
+  company           Company        @relation("CompanyUsers", fields: [companyId], references: [id])
+  streamMemberships StreamMember[]
+  managesProjects   Project[]      @relation("ProjectManager")
+  managesStreams    Stream[]       @relation("StreamManager")
+  invitesSent       Invite[]       @relation("InvitedBy")
+  userTags          UserTag[]
+  createdPrompts    Prompt[]       @relation("PromptCreatedBy")
+  updatedPrompts    Prompt[]       @relation("PromptUpdatedBy")
+  
+  // NextAuth relations
+  accounts          Account[]
+  sessions          Session[]
+  
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@index([status])
+  @@index([companyId])
+  @@index([email])
+}
+
+model Project {
+  id          String       @id @default(cuid())
+  name        String
+  description String?      @db.Text
+  startDate   DateTime?
+  endDate     DateTime?
+  budget      Decimal?     @db.Decimal(15, 2)
+  priority    Priority     @default(MEDIUM)
+  status      EntityStatus @default(ACTIVE)
+  
+  // Relations
+  companyId   String
+  company     Company      @relation(fields: [companyId], references: [id])
+  managerId   String
+  manager     User         @relation("ProjectManager", fields: [managerId], references: [id])
+  streams     Stream[]
+  prompts     Prompt[]     @relation("ProjectPrompts")
+  
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([companyId])
+  @@index([managerId])
+  @@index([status])
+}
+
+model Stream {
+  id                    String         @id @default(cuid())
+  name                  String
+  description           String?        @db.Text
+  startDate             DateTime?
+  endDate               DateTime?
+  status                EntityStatus   @default(ACTIVE)
+  
+  // Email notification settings
+  emailFrequency        EmailFrequency @default(WEEKLY)
+  emailStartDate        DateTime?
+  emailEndDate          DateTime?
+  
+  // Relations
+  projectId             String
+  project               Project        @relation(fields: [projectId], references: [id])
+  companyId             String
+  company               Company        @relation(fields: [companyId], references: [id])
+  managerId             String
+  manager               User           @relation("StreamManager", fields: [managerId], references: [id])
+  members               StreamMember[]
+  
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([managerId])
+  @@index([status])
+}
+
+model StreamMember {
+  streamId     String
+  userId       String
+  status       EntityStatus @default(ACTIVE) // Individual member status
+  
+  // Relations
+  stream       Stream       @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  assignedAt   DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@id([streamId, userId])
+  @@index([userId])
+  @@index([status])
+}
+
+model Prompt {
+  id              String       @id @default(cuid())
+  name            String
+  content         String       @db.Text
+  status          PromptStatus @default(ACTIVE)
+  
+  // Relations
+  companyId       String
+  company         Company      @relation(fields: [companyId], references: [id])
+  projectId       String?      // Optional: prompt can be project-specific
+  project         Project?     @relation("ProjectPrompts", fields: [projectId], references: [id])
+  
+  // Audit fields
+  createdById     String
+  createdBy       User         @relation("PromptCreatedBy", fields: [createdById], references: [id])
+  lastUpdatedById String?
+  lastUpdatedBy   User?        @relation("PromptUpdatedBy", fields: [lastUpdatedById], references: [id])
+  
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([status])
+  @@index([createdById])
+  @@index([lastUpdatedById])
+}
+
+
+model UserTag {
+  id        String   @id @default(cuid())
+  name      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model Invite {
+  id          String       @id @default(cuid())
+  email       String
+  role        Role         @default(EMPLOYEE)
+  streamIds   String[]     // Array of stream IDs to assign user to
+  token       String       @unique
+  status      InviteStatus @default(PENDING)
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  canceledAt  DateTime?
+  sentCount   Int          @default(1)
+  lastSentAt  DateTime     @default(now())
+  
+  // Relations
+  companyId   String
+  company     Company      @relation(fields: [companyId], references: [id])
+  invitedById String
+  invitedBy   User         @relation("InvitedBy", fields: [invitedById], references: [id])
+  
+  createdAt   DateTime     @default(now())
+
+  @@index([email])
+  @@index([companyId])
+  @@index([status])
+  @@index([expiresAt])
+}
+
+// NextAuth required models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
