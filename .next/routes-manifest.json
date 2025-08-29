@@ -1,0 +1,333 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/auth/[...nextauth]",
+      "regex": "^/api/auth/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPnextauth": "nxtPnextauth"
+      },
+      "namedRegex": "^/api/auth/(?<nxtPnextauth>.+?)(?:/)?$"
+    },
+    {
+      "page": "/api/prompts/[id]",
+      "regex": "^/api/prompts/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/prompts/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/users/[userId]/tags",
+      "regex": "^/api/users/([^/]+?)/tags(?:/)?$",
+      "routeKeys": {
+        "nxtPuserId": "nxtPuserId"
+      },
+      "namedRegex": "^/api/users/(?<nxtPuserId>[^/]+?)/tags(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/admin/company/status",
+      "regex": "^/api/([^/]+?)/admin/company/status(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/admin/company/status(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/admin/invites",
+      "regex": "^/api/([^/]+?)/admin/invites(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/admin/invites(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/admin/invites/[inviteId]/cancel",
+      "regex": "^/api/([^/]+?)/admin/invites/([^/]+?)/cancel(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPinviteId": "nxtPinviteId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/admin/invites/(?<nxtPinviteId>[^/]+?)/cancel(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/admin/invites/[inviteId]/resend",
+      "regex": "^/api/([^/]+?)/admin/invites/([^/]+?)/resend(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPinviteId": "nxtPinviteId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/admin/invites/(?<nxtPinviteId>[^/]+?)/resend(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/company",
+      "regex": "^/api/([^/]+?)/company(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/company(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/employees",
+      "regex": "^/api/([^/]+?)/employees(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/employees(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/projects",
+      "regex": "^/api/([^/]+?)/projects(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/projects(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/projects/[projectId]",
+      "regex": "^/api/([^/]+?)/projects/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/projects/(?<nxtPprojectId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/projects/[projectId]/status",
+      "regex": "^/api/([^/]+?)/projects/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/projects/(?<nxtPprojectId>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/projects/[projectId]/streams",
+      "regex": "^/api/([^/]+?)/projects/([^/]+?)/streams(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/projects/(?<nxtPprojectId>[^/]+?)/streams(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/prompts",
+      "regex": "^/api/([^/]+?)/prompts(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/prompts(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/streams",
+      "regex": "^/api/([^/]+?)/streams(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/streams(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/streams/[streamId]",
+      "regex": "^/api/([^/]+?)/streams/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPstreamId": "nxtPstreamId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/streams/(?<nxtPstreamId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/streams/[streamId]/members",
+      "regex": "^/api/([^/]+?)/streams/([^/]+?)/members(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPstreamId": "nxtPstreamId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/streams/(?<nxtPstreamId>[^/]+?)/members(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/streams/[streamId]/members/[userId]",
+      "regex": "^/api/([^/]+?)/streams/([^/]+?)/members/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPstreamId": "nxtPstreamId",
+        "nxtPuserId": "nxtPuserId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/streams/(?<nxtPstreamId>[^/]+?)/members/(?<nxtPuserId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/streams/[streamId]/send-emails",
+      "regex": "^/api/([^/]+?)/streams/([^/]+?)/send\\-emails(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPstreamId": "nxtPstreamId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/streams/(?<nxtPstreamId>[^/]+?)/send\\-emails(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/streams/[streamId]/status",
+      "regex": "^/api/([^/]+?)/streams/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPstreamId": "nxtPstreamId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/streams/(?<nxtPstreamId>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/users",
+      "regex": "^/api/([^/]+?)/users(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/users(?:/)?$"
+    },
+    {
+      "page": "/api/[company]/users/[userId]/status",
+      "regex": "^/api/([^/]+?)/users/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPuserId": "nxtPuserId"
+      },
+      "namedRegex": "^/api/(?<nxtPcompany>[^/]+?)/users/(?<nxtPuserId>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/[company]",
+      "regex": "^/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[company]/admin/invites",
+      "regex": "^/([^/]+?)/admin/invites(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/admin/invites(?:/)?$"
+    },
+    {
+      "page": "/[company]/project",
+      "regex": "^/([^/]+?)/project(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/project(?:/)?$"
+    },
+    {
+      "page": "/[company]/projects",
+      "regex": "^/([^/]+?)/projects(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/projects(?:/)?$"
+    },
+    {
+      "page": "/[company]/projects/[projectId]",
+      "regex": "^/([^/]+?)/projects/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/projects/(?<nxtPprojectId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[company]/streams",
+      "regex": "^/([^/]+?)/streams(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/streams(?:/)?$"
+    },
+    {
+      "page": "/[company]/streams/[streamId]",
+      "regex": "^/([^/]+?)/streams/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPstreamId": "nxtPstreamId"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/streams/(?<nxtPstreamId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[company]/tags/[userId]",
+      "regex": "^/([^/]+?)/tags/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcompany": "nxtPcompany",
+        "nxtPuserId": "nxtPuserId"
+      },
+      "namedRegex": "^/(?<nxtPcompany>[^/]+?)/tags/(?<nxtPuserId>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/accept-invite",
+      "regex": "^/accept\\-invite(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/accept\\-invite(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard",
+      "regex": "^/admin\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard(?:/)?$"
+    },
+    {
+      "page": "/onboarding",
+      "regex": "^/onboarding(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/onboarding(?:/)?$"
+    },
+    {
+      "page": "/prompt",
+      "regex": "^/prompt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/prompt(?:/)?$"
+    },
+    {
+      "page": "/signin",
+      "regex": "^/signin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/signin(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
